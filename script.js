@@ -1,0 +1,78 @@
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".nav");
+const navLinks = [...navigation.querySelectorAll("a")];
+
+function setMenu(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  navigation.classList.toggle("is-open", open);
+}
+
+menuToggle.addEventListener("click", () => {
+  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+navigation.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || menuToggle.getAttribute("aria-expanded") !== "true") return;
+
+  setMenu(false);
+  const section = document.querySelector(link.hash);
+  section.setAttribute("tabindex", "-1");
+  section.focus({ preventScroll: true });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menuToggle.getAttribute("aria-expanded") !== "true") return;
+  setMenu(false);
+  menuToggle.focus();
+});
+window.matchMedia("(max-width: 720px)").addEventListener("change", () => setMenu(false));
+document.documentElement.classList.add("nav-ready");
+menuToggle.hidden = false;
+
+const reason = document.querySelector("#motivo");
+const whatsapp = document.querySelector("#whatsapp");
+
+function updateMessage() {
+  const subject = reason.value.toLocaleLowerCase("es-CL");
+  const message = subject === "convenios"
+    ? "Hola, Clínica Dental Atria. Quisiera consultar por sus convenios. Gracias."
+    : 'Hola, Clínica Dental Atria. Quisiera coordinar una hora. Motivo: ' + subject + '. Gracias.';
+  whatsapp.href = "https://wa.me/56977347711?text=" + encodeURIComponent(message);
+}
+
+reason.addEventListener("change", updateMessage);
+window.addEventListener("pageshow", updateMessage);
+
+document.querySelectorAll("[data-treatment]").forEach((link) => {
+  link.addEventListener("click", () => {
+    reason.value = link.dataset.treatment;
+    updateMessage();
+    reason.focus({ preventScroll: true });
+  });
+});
+
+if ("IntersectionObserver" in window) {
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!motionPreference.matches) {
+    const revealed = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll("[data-reveal]").forEach((element) => revealed.observe(element));
+    document.documentElement.classList.add("motion");
+  }
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const link = navLinks.find((item) => item.hash === "#" + entry.target.id);
+      if (entry.isIntersecting) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-24% 0px -48% 0px" });
+
+  navLinks.forEach((link) => sectionObserver.observe(document.querySelector(link.hash)));
+}
+
