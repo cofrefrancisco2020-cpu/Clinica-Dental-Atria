@@ -31,21 +31,30 @@ menuToggle.hidden = false;
 
 const reason = document.querySelector("#motivo");
 const whatsapp = document.querySelector("#whatsapp");
+const selectedProfessional = document.querySelector("#profesional-elegida");
+let professional = "";
 
 function updateMessage() {
   const subject = reason.value.toLocaleLowerCase("es-CL");
-  const message = subject === "convenios"
-    ? "Hola, Clínica Dental Atria. Quisiera consultar por sus convenios. Gracias."
-    : 'Hola, Clínica Dental Atria. Quisiera coordinar una hora. Motivo: ' + subject + '. Gracias.';
-  whatsapp.href = "https://wa.me/56977347711?text=" + encodeURIComponent(message);
+  let request = "Quisiera coordinar una hora. Motivo: " + subject + ".";
+  if (reason.value === "Convenios") request = "Quisiera consultar por sus convenios institucionales.";
+  if (reason.value === "Seguros y reembolso") request = "Quisiera consultar por mi seguro dental y las opciones de reembolso.";
+  if (professional) request = "Quisiera consultar por una hora con la " + professional + " para " + subject + ".";
+
+  whatsapp.href = "https://wa.me/56977347711?text=" + encodeURIComponent("Hola, Clínica Dental Atria. " + request + " Gracias.");
+  selectedProfessional.hidden = !professional;
+  selectedProfessional.textContent = professional ? "Profesional elegida: " + professional : "";
 }
 
-reason.addEventListener("change", updateMessage);
+reason.addEventListener("change", () => {
+  professional = "";
+  updateMessage();
+});
 window.addEventListener("pageshow", updateMessage);
-
 document.querySelectorAll("[data-treatment]").forEach((link) => {
   link.addEventListener("click", () => {
     reason.value = link.dataset.treatment;
+    professional = link.dataset.professional || "";
     updateMessage();
     reason.focus({ preventScroll: true });
   });
