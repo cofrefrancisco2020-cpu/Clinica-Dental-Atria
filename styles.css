@@ -262,12 +262,11 @@ p { color: var(--body); }
 .nav { gap: clamp(15px, 2.3vw, 35px); }
 .section-intro > p { max-width: 330px; }
 .specialty-features, .benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.specialty-feature { display: grid; grid-template-columns: .91fr 1fr; background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-height: 245px; }
+.specialty-feature { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-height: 245px; }
+.specialty-feature-reverse { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); }
 .specialty-feature > img { width: 100%; height: 100%; min-height: 245px; object-fit: cover; object-position: 51% 50%; filter: brightness(1.045) saturate(.93); }
 .specialty-feature > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(17px, 2.2vw, 34px); }
-.specialty-without-photo { grid-template-columns: 1fr; background: #e8e9de; }
-.specialty-without-photo > div { padding: clamp(24px, 4vw, 48px); }
-.specialty-without-photo .icon-circle { background: var(--white); }
+.specialty-feature-reverse > img { object-position: 57% 55%; }
 .specialty-feature h3, .specialty-more h3 { font-size: clamp(2.2rem, 3.4vw, 3.1rem); line-height: 1; }
 .specialty-feature p { margin-top: 12px; font-size: .95rem; }
 .specialty-feature a { margin-top: 16px; }
@@ -275,7 +274,8 @@ p { color: var(--body); }
 .specialty-list, .partner-list, .insurer-list { padding: 0; list-style: none; }
 .specialty-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 20px 0 0; }
 .specialty-list li { border-top: 1px solid #d9d1c4; }
-.specialty-list a { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0 15px; min-height: 94px; }
+.specialty-list a { display: grid; grid-template-columns: clamp(54px, 5.5vw, 76px) minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 13px 0 15px; min-height: 101px; }
+.specialty-thumb { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--linen); }
 .specialty-list a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .specialty-list strong { display: block; font-weight: 700; line-height: 1.45; }
 .specialty-list small { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.43; color: var(--body); }
@@ -295,8 +295,9 @@ p { color: var(--body); }
 .benefit-card h3 { margin-bottom: 15px; }
 .partner-list { margin: 0 0 14px; }
 .partner-list li { border-bottom: 1px solid var(--border); padding-block: 9px; line-height: 1.38; }
-.insurer-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
-.insurer-list li { padding: 6px 13px; border: 1px solid #d7d8c8; border-radius: 99px; background: #eff0e8; color: var(--green-ink); font-size: .875rem; font-weight: 700; }
+.insurer-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); gap: 8px; margin: 18px 0; }
+.insurer-list li { display: grid; place-items: center; min-height: 65px; padding: 9px 10px; border: 1px solid #d7d8c8; border-radius: 8px; background: #fff; }
+.insurer-list img { display: block; width: 100%; max-width: 145px; height: 39px; object-fit: contain; }
 .benefit-card > .text-link { margin-top: auto; padding-top: 15px; text-decoration: underline; text-underline-offset: 4px; }
 .clinic-gallery { margin-top: 50px; }
 .clinic-gallery h3 { margin-bottom: 18px; }
@@ -324,6 +325,7 @@ p { color: var(--body); }
   .specialty-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .specialty-feature { grid-template-columns: 1fr; }
   .specialty-feature > img { min-height: 0; height: 180px; }
+  .specialty-feature-reverse > img { grid-row: 1; }
   .specialty-feature > div { padding: 18px; }
   .admin-panel { grid-template-columns: auto 1fr; }
   .admin-actions { grid-column: 2; justify-items: start; }
