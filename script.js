@@ -38,7 +38,7 @@ function updateMessage() {
   const subject = reason.value.toLocaleLowerCase("es-CL");
   let request = "Quisiera coordinar una hora. Motivo: " + subject + ".";
   if (reason.value === "Convenios") request = "Quisiera consultar por sus convenios institucionales.";
-  if (reason.value === "Seguros y reembolso") request = "Quisiera consultar por mi seguro dental y las opciones de reembolso.";
+  if (reason.value === "Seguros y reembolso") request = "Quisiera saber si tienen convenio con mi seguro dental y cómo puedo solicitar el reembolso.";
   if (professional) request = "Quisiera consultar por una hora con la " + professional + " para " + subject + ".";
 
   whatsapp.href = "https://wa.me/56977347711?text=" + encodeURIComponent("Hola, Clínica Dental Atria. " + request + " Gracias.");

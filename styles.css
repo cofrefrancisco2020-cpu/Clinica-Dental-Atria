@@ -350,8 +350,10 @@ p { color: var(--body); }
 }
 .other-insurers h3 { font-size: clamp(2.1rem, 3.6vw, 3.25rem); }
 .other-insurers p { max-width: 62ch; }
-.other-insurer-list { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 15px 0 12px; padding: 0; }
-.other-insurer-list li { padding: 3px 12px; border: 1px solid #c6ccba; border-radius: 999px; background: var(--white); font-size: .9rem; font-weight: 650; }
+.other-insurer-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 16px 0 14px; padding: 0; }
+.other-insurer-list li { display: grid; place-items: center; flex: 0 1 124px; min-height: 55px; padding: 8px 11px; border: 1px solid #c6ccba; border-radius: 8px; background: #fff; }
+.other-insurer-list img { width: 100%; height: 36px; object-fit: contain; }
+.other-insurer-list .other-insurer-more { flex-basis: auto; padding-inline: 14px; background: var(--linen); font-size: .85rem; font-weight: 700; }
 .other-insurers .button { justify-self: start; }
 .clinic-gallery { margin-top: 50px; }
 .clinic-gallery h3 { margin-bottom: 18px; }
@@ -392,6 +394,8 @@ p { color: var(--body); }
   .clinic-gallery { margin-top: 34px; }
 }
 @media (max-width: 480px) {
+  .other-insurer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .other-insurer-list .other-insurer-more { grid-column: 1 / -1; justify-self: start; min-height: 38px; }
   .specialty-features, .specialty-list { grid-template-columns: 1fr; }
   .specialty-feature > img { height: 186px; }
   .specialty-list a { min-height: auto; }
