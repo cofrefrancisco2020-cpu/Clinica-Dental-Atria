@@ -151,9 +151,9 @@ p { color: var(--body); }
 .booking-mark {
   position: absolute;
   inset-block: 0;
-  right: 28%;
+  right: 38%;
   margin-block: auto;
-  width: min(27%, 278px);
+  width: min(25%, 258px);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
@@ -242,7 +242,7 @@ p { color: var(--body); }
   .faq-brand { margin-top: 16px; }
   .booking { padding-block: 0 3px; }
   .booking-panel { padding: 30px 24px; }
-  .booking-mark { right: 7%; width: min(58%, 218px); }
+  .booking-mark { inset-block: 34px auto; right: 7%; width: min(58%, 218px); margin-block: 0; }
   .booking-action { justify-self: start; }
   .map { height: 315px; }
   .footer-inner { flex-wrap: wrap; }
@@ -293,6 +293,7 @@ p { color: var(--body); }
 @media (721px <= width <= 900px) {
   .header-inner { gap: 12px; }
   .nav { gap: 12px; }
+  .booking-mark { right: 42%; width: min(23%, 190px); }
 }
 .section-intro > p { max-width: 330px; }
 .specialty-features, .benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
