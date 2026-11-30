@@ -322,7 +322,6 @@ p { color: var(--body); }
 .profile { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--border); border-radius: 11px; }
 .portrait { width: 100%; aspect-ratio: 4 / 4.55; overflow: hidden; background: #e8e0d0; }
 .portrait > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
-.portrait-ivania > img { object-position: 74% 50%; }
 .profile-copy { display: flex; flex-direction: column; align-items: start; gap: 10px; padding: 20px 19px 22px; height: 100%; }
 .profile-copy h3 { font-size: clamp(1.72rem, 2.8vw, 2.45rem); line-height: 1; letter-spacing: -.033em; }
 .profile-copy p { font-size: .875rem; line-height: 1.5; }
