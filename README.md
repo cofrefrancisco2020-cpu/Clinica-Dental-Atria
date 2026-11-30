@@ -6,12 +6,12 @@ Sitio estático en HTML, CSS y JavaScript. Abre `index.html` para revisar la pro
 
 - Presentación de la clínica, especialidades, equipo, convenios, reembolso en línea, preguntas frecuentes, ubicación y contacto.
 - Selector de motivo de consulta que prepara un mensaje para el WhatsApp de la clínica. La persona revisa y envía el mensaje desde WhatsApp; la disponibilidad se confirma con la clínica.
-- Fotografías de atención en clínica, fachada, recepción y box infantil. Las imágenes nuevas de espacios y los retratos se prepararon a partir de las fotos proporcionadas para esta versión. Los retratos se identificaron según las publicaciones de la clínica: Dra. Damary Briceño Iribarren, Dra. Constanza Bravo, Dra. Nicole Zárate y Dra. Valentina Hurtado.
+- Fotografías de atención en clínica, fachada, recepción y box infantil. Las imágenes nuevas de espacios y los retratos se prepararon a partir de las fotos proporcionadas para esta versión. El equipo incluye a la Dra. Damary Briceño Iribarren, la Dra. Constanza Bravo, la Dra. Nicole Zárate, la Dra. Valentina Hurtado y la Dra. Ivania Henríquez Plaza.
 - Archivos de imagen optimizados en WebP dentro de `assets`.
 
 ## Imágenes de tratamientos y seguros
 
-Las fotos de Evaluación dental y Odontopediatría provienen de la clínica. Las miniaturas de «Más motivos de consulta» son ilustraciones generadas con ImageGen.
+Las fotos de Atención dental para adultos y Atención de odontopediatría provienen de la clínica. «Más motivos de consulta» usa iconos lineales.
 
 - [Zurich Chile](https://www.zurich.cl/) · logotipo del sitio oficial.
 - [Vida Security](https://www.vidasecurity.cl/sites/vida/files/Manual%20de%20Conducta%202024_0.pdf) · logotipo del Manual de Conducta.
