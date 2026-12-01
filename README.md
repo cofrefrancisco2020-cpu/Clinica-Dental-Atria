@@ -6,7 +6,7 @@ Sitio estático en HTML, CSS y JavaScript. Abre `index.html` para revisar la pro
 
 - Presentación de la clínica, especialidades, equipo, convenios, reembolso en línea, preguntas frecuentes, ubicación y contacto.
 - Selector de motivo de consulta que prepara un mensaje para el WhatsApp de la clínica. La persona revisa y envía el mensaje desde WhatsApp; la disponibilidad se confirma con la clínica.
-- Fotografías de atención en clínica, fachada, recepción y box infantil. Las imágenes nuevas de espacios y los retratos se prepararon a partir de las fotos proporcionadas para esta versión. El equipo incluye a la Dra. Damary Briceño Iribarren, la Dra. Constanza Bravo, la Dra. Nicole Zárate, la Dra. Valentina Hurtado y la Dra. Ivania Henríquez Plaza.
+- Fotografías de atención en clínica, fachada, recepción y box infantil. Las imágenes nuevas de espacios y los retratos se prepararon a partir de las fotos proporcionadas para esta versión. El equipo incluye a la Dra. Damary Briceño Iribarren, la Dra. Constanza Bravo Cortés, la Dra. Nicole Zárate Bravo, la Dra. Valentina Hurtado Moya y la Dra. Ivania Henríquez Plaza.
 - Archivos de imagen optimizados en WebP dentro de `assets`.
 
 ## Imágenes de tratamientos y seguros

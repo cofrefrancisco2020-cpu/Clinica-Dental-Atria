@@ -299,7 +299,10 @@ p { color: var(--body); }
 .specialty-features, .benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .specialty-feature { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; min-height: 245px; }
 .specialty-feature-reverse { grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); }
-.specialty-feature > img { width: 100%; height: 100%; min-height: 245px; object-fit: cover; object-position: 51% 50%; filter: brightness(1.045) saturate(.93); }
+.specialty-feature > img, .specialty-adult-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.045) saturate(.93); }
+.specialty-feature > img, .specialty-adult-photo { min-height: 245px; }
+.specialty-adult-photo { position: relative; overflow: hidden; }
+.specialty-adult-photo img { position: absolute; inset: auto 0 0; height: 112%; object-position: 51% 54%; }
 .specialty-feature > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(17px, 2.2vw, 34px); }
 .specialty-feature-reverse > img { object-position: 57% 55%; }
 .specialty-feature h3 { font-size: clamp(2rem, 2.65vw, 2.65rem); line-height: 1; }
@@ -323,9 +326,11 @@ p { color: var(--body); }
 .portrait { flex-shrink: 0; width: 100%; aspect-ratio: 4 / 4.55; overflow: hidden; background: #e8e0d0; }
 .portrait > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 44%; }
 .profile-copy { flex: 1; display: flex; flex-direction: column; align-items: start; gap: 10px; padding: 20px 19px 22px; }
-.profile-copy h3 { font-size: clamp(1.72rem, 2.8vw, 2.45rem); line-height: 1; letter-spacing: -.033em; }
+.profile-copy h3 { font-size: clamp(1.72rem, 2.4vw, 2.2rem); line-height: 1; letter-spacing: -.033em; }
 .profile-copy p { font-size: .875rem; line-height: 1.5; }
-.profile-copy .profile-specialty { color: #5d614c; font-weight: 700; }
+.profile-specialty { color: #5d614c; font-weight: 600; }
+.profile-specialty strong, .profile-specialty span { display: block; }
+.profile-specialty strong { color: var(--ink); }
 .profile-copy .text-link { padding-top: 5px; margin-top: auto; }
 .benefits { background: #e9ebdf; }
 .benefit-card { display: flex; flex-direction: column; padding: clamp(22px, 3.6vw, 47px); background: var(--white); border-radius: 12px; border: 1px solid var(--olive-line); }
@@ -363,16 +368,27 @@ p { color: var(--body); }
 .spaces-grid figcaption { margin-top: 7px; color: var(--body); font-size: .875rem; font-weight: 600; }
 .visit-photo img { filter: brightness(1.04) saturate(.94); object-position: 50% 46%; }
 .administration { padding-bottom: 64px; }
-.admin-panel { display: grid; grid-template-columns: clamp(150px, 22vw, 245px) minmax(0, 1fr); align-items: center; gap: clamp(18px, 5vw, 70px); padding: clamp(18px, 3.5vw, 40px); background: var(--linen); border: 1px solid var(--border); border-radius: 12px; }
+.admin-panel { display: grid; grid-template-columns: clamp(160px, 25vw, 308px) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 58px); padding: clamp(18px, 3.5vw, 40px); background: var(--linen); border: 1px solid var(--border); border-radius: 12px; }
 .admin-photo { width: 100%; height: auto; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: 50% 64%; border-radius: 8px; }
-.admin-copy { max-width: 580px; }
-.admin-panel h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; margin-bottom: 9px; }
-.admin-panel p { max-width: 46ch; font-size: .94rem; }
-.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px; }
+.admin-copy { max-width: 680px; }
+.admin-panel h2 { max-width: 22ch; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; }
+.admin-panel p { max-width: 58ch; font-size: .94rem; }
+.admin-person { margin-block: 18px 14px; padding-left: 12px; border-left: 2px solid #83866c; line-height: 1.4; }
+.admin-person strong, .admin-person span { display: block; }
+.admin-person strong { color: var(--ink); font-size: 1.04rem; }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 16px; margin-top: 17px; }
+.admin-actions .button { min-height: 44px; padding-block: 9px; }
+.admin-partnership { margin-top: 19px; padding-top: 15px; border-top: 1px solid #d6cebe; }
+.admin-partnership h3 { font-size: clamp(1.5rem, 2.3vw, 1.95rem); }
+.admin-partnership p { margin-top: 4px; }
+.admin-partnership a { color: var(--olive-dark); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .faq details a { text-decoration: underline; text-underline-offset: 3px; }
 .booking-action select { appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, #56594e 50%), linear-gradient(135deg, #56594e 50%, transparent 50%); background-position: calc(100% - 18px) 22px, calc(100% - 12px) 22px; background-size: 6px 6px; background-repeat: no-repeat; }
 .booking-panel .booking-professional:not(.eyebrow) { font-size: .875rem; margin: 0; }
 .button-light { justify-content: center; }
+@media (min-width: 1101px) {
+  .profile-copy h3 { min-height: 3lh; }
+}
 @media (max-width: 1100px) {
   .profiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .portrait { aspect-ratio: 4 / 3.5; }
@@ -382,7 +398,7 @@ p { color: var(--body); }
   .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .specialty-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .specialty-feature { grid-template-columns: 1fr; }
-  .specialty-feature > img { min-height: 0; height: 180px; }
+  .specialty-feature > img, .specialty-adult-photo { min-height: 0; height: 180px; }
   .specialty-feature-reverse > img { grid-row: 1; }
   .specialty-feature > div { padding: 18px; }
 }
@@ -397,7 +413,7 @@ p { color: var(--body); }
   .other-insurer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .other-insurer-list .other-insurer-more { grid-column: 1 / -1; justify-self: start; min-height: 38px; }
   .specialty-features, .specialty-list { grid-template-columns: 1fr; }
-  .specialty-feature > img { height: 186px; }
+  .specialty-feature > img, .specialty-adult-photo { height: 186px; }
   .specialty-list a { min-height: auto; }
   .profiles { gap: 10px; }
   .portrait { aspect-ratio: 4 / 4.6; }
