@@ -96,6 +96,7 @@
         <a href="#equipo">Equipo</a>
         <a href="#administracion">Administración</a>
         <a href="#ubicacion">Ubicación</a>
+        <a href="#trabaja-con-nosotros">Trabaja con nosotros</a>
       </nav>
       <a class="button button-small header-cta" href="#agenda">Agenda tu hora</a>
     </div>
@@ -347,6 +348,59 @@
       </div>
     </section>
 
+    <section id="ubicacion" class="section contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-copy" data-reveal>
+          <p class="eyebrow">UBICACIÓN</p>
+          <h2 id="contact-title">Nos vemos en<br><em>La Serena.</em></h2>
+          <address><svg class="icon"><use href="#i-pin"/></svg><span><strong>Edificio Portal Las Higueras</strong><br>Av. Balmaceda 2195, local 106<br>La Serena, Región de Coquimbo</span></address>
+          <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Dental%20Atria%2C%20Balmaceda%202195%20local%20106%2C%20La%20Serena" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </div>
+        <iframe class="map" title="Mapa de Clínica Dental Atria en La Serena" src="https://maps.google.com/maps?q=Cl%C3%ADnica%20Dental%20Atria%2C%20Av.%20Balmaceda%202195%20local%20106%2C%20La%20Serena%2C%20Chile&amp;t=&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </section>
+
+    <section id="trabaja-con-nosotros" class="careers" aria-labelledby="careers-title">
+      <div class="wrap">
+        <div class="careers-panel">
+          <div class="careers-copy">
+            <h2 id="careers-title">Trabaja con nosotros</h2>
+            <p>Buscamos asistente dental, secretaria y odontólogos para nuestro equipo en La Serena.</p>
+            <p class="careers-email">También puedes enviar tu CV directamente a <a id="careers-email" href="mailto:clinicadentalatria@gmail.com?subject=Postulaci%C3%B3n%20laboral">clinicadentalatria@gmail.com</a>.</p>
+          </div>
+          <form id="careers-form" class="careers-form" aria-labelledby="careers-title" hidden>
+            <label>
+              Cargo al que postulas
+              <select name="cargo" required>
+                <option value="" selected disabled>Selecciona un cargo</option>
+                <option>Asistente dental</option>
+                <option>Secretaria</option>
+                <option>Odontólogo/a</option>
+              </select>
+            </label>
+            <div class="careers-fields">
+              <label>
+                Nombre completo
+                <input type="text" name="nombre" autocomplete="name" maxlength="80" required>
+              </label>
+              <label>
+                Correo electrónico
+                <input type="email" name="correo" autocomplete="email" maxlength="100" required>
+              </label>
+            </div>
+            <label>
+              Cuéntanos sobre tu experiencia (opcional)
+              <textarea name="experiencia" rows="3" maxlength="250"></textarea>
+            </label>
+            <div class="careers-action">
+              <button type="submit" class="button" aria-describedby="careers-help">Preparar postulación por correo</button>
+              <p id="careers-help">Se abrirá un borrador en tu correo. Adjunta tu CV antes de enviarlo.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="agenda" class="section booking" aria-labelledby="booking-title">
       <div class="wrap">
         <div class="booking-panel" data-reveal>
@@ -384,17 +438,6 @@
       </div>
     </section>
 
-    <section id="ubicacion" class="section contact" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div class="contact-copy" data-reveal>
-          <p class="eyebrow">UBICACIÓN</p>
-          <h2 id="contact-title">Nos vemos en<br><em>La Serena.</em></h2>
-          <address><svg class="icon"><use href="#i-pin"/></svg><span><strong>Edificio Portal Las Higueras</strong><br>Av. Balmaceda 2195, local 106<br>La Serena, Región de Coquimbo</span></address>
-          <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Dental%20Atria%2C%20Balmaceda%202195%20local%20106%2C%20La%20Serena" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
-        </div>
-        <iframe class="map" title="Mapa de Clínica Dental Atria en La Serena" src="https://maps.google.com/maps?q=Cl%C3%ADnica%20Dental%20Atria%2C%20Av.%20Balmaceda%202195%20local%20106%2C%20La%20Serena%2C%20Chile&amp;t=&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">

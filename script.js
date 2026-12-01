@@ -25,7 +25,7 @@ document.addEventListener("keydown", (event) => {
   setMenu(false);
   menuToggle.focus();
 });
-window.matchMedia("(max-width: 720px)").addEventListener("change", () => setMenu(false));
+window.matchMedia("(max-width: 960px)").addEventListener("change", () => setMenu(false));
 document.documentElement.classList.add("nav-ready");
 menuToggle.hidden = false;
 
@@ -59,6 +59,46 @@ document.querySelectorAll("[data-treatment]").forEach((link) => {
     reason.focus({ preventScroll: true });
   });
 });
+
+const careersForm = document.querySelector("#careers-form");
+const careersEmail = document.querySelector("#careers-email");
+const applicantName = careersForm.elements.namedItem("nombre");
+
+applicantName.addEventListener("input", () => applicantName.setCustomValidity(""));
+careersForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const fields = new FormData(careersForm);
+  const name = fields.get("nombre").trim();
+  if (!name) {
+    applicantName.setCustomValidity("Ingresa tu nombre completo.");
+    applicantName.reportValidity();
+    return;
+  }
+
+  const role = fields.get("cargo");
+  const email = fields.get("correo");
+  const experience = fields.get("experiencia").trim();
+  const draft = new URL(careersEmail.href);
+  const subject = "Postulación laboral - " + role + " - " + name;
+  const body = [
+    "Hola, Clínica Dental Atria.",
+    "",
+    "Quisiera postular al cargo de " + role + ".",
+    "",
+    "Nombre: " + name,
+    "Correo: " + email,
+  ];
+
+  if (experience) {
+    body.push("", "Experiencia:", experience.replace(/\r?\n/g, "\r\n"));
+  }
+
+  body.push("", "Gracias por considerar mi postulación.");
+  draft.search = "subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\r\n"));
+  window.location.href = draft.href;
+});
+careersForm.hidden = false;
 
 if ("IntersectionObserver" in window) {
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
